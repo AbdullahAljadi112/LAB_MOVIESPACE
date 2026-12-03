@@ -32,7 +32,7 @@ def add_actor(request):
 
         if form.is_valid():
             form.save()
-            return redirect('all_actors')
+            return redirect('actors:all_actors')
 
     return render(request, 'actors/add_actor.html', {
         'form': form
@@ -48,7 +48,7 @@ def edit_actor(request, actor_id):
 
         if form.is_valid():
             form.save()
-            return redirect('actor_detail', actor_id=actor.id)
+            return redirect('actors:actor_detail', actor_id=actor.id)
 
     return render(request, 'actors/edit_actor.html', {
         'form': form,
@@ -61,7 +61,7 @@ def delete_actor(request, actor_id):
 
     if request.method == 'POST':
         actor.delete()
-        return redirect('all_actors')
+        return redirect('actors:all_actors')
 
     return render(request, 'actors/delete_actor.html', {
         'actor': actor

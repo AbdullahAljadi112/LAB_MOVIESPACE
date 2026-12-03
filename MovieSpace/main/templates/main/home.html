@@ -1,0 +1,27 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<h1>Welcome to MovieSpace</h1>
+
+<h2>Latest Movies</h2>
+
+{% for movie in movies %}
+    <p>{{ movie }}</p>
+{% endfor %}
+
+<h2>Top Actors</h2>
+
+{% for actor in actors %}
+    <p>{{ actor }}</p>
+{% endfor %}
+
+<h2>Latest Reviews</h2>
+
+{% for review in reviews %}
+    <p>{{ review }}</p>
+{% endfor %}
+
+{% endblock %}

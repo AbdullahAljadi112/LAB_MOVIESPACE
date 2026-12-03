@@ -1,0 +1,27 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Actor Details{% endblock %}
+
+{% block content %}
+
+<h1>{{ actor.name }}</h1>
+
+{% if actor.avatar %}
+    <img src="{{ actor.avatar.url }}" width="200">
+{% endif %}
+
+<p>{{ actor.bio }}</p>
+
+<h2>Movies</h2>
+
+{% for movie in actor.movies.all %}
+    <p>
+        <a href="{% url 'movies:movie_detail' movie.id %}">
+            {{ movie.title }}
+        </a>
+    </p>
+{% empty %}
+    <p>No movies found.</p>
+{% endfor %}
+
+{% endblock %}

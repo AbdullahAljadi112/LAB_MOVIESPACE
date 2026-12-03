@@ -1,6 +1,6 @@
 from django.urls import path
 from . import views
-
+app_name = 'actors'
 urlpatterns = [
     path('', views.all_actors, name='all_actors'),
     path('add/', views.add_actor, name='add_actor'),
