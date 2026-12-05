@@ -5,11 +5,11 @@ from actors.models import Actor
 
 
 def home(request):
-    movies = Movie.objects.order_by('-release_year')[:6]
+    movies = Movie.objects.order_by('-release_year')[:3]
 
     actors = Actor.objects.annotate(
         movie_count=Count('movies')
-    ).order_by('-movie_count')[:6]
+    ).order_by('-movie_count')[:3]
 
     reviews = Review.objects.order_by('-created_at')[:6]
 

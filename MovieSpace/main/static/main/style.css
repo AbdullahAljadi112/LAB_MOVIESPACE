@@ -138,3 +138,57 @@ footer {
     text-align: center;
     padding: 20px;
 }
+.actors-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+.actors-grid .card {
+    width: 100%;
+    margin: 0;
+    padding: 12px;
+}
+
+.actors-grid .card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.actors-grid .card h2 {
+    font-size: 20px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.movies-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+.movies-grid .card {
+    width: 100%;
+    margin: 0;
+    padding: 12px;
+}
+
+.movies-grid .card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.movies-grid .card h2 {
+    font-size: 20px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

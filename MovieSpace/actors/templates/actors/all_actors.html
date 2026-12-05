@@ -13,7 +13,7 @@
     <button type="submit">Search</button>
     <a href="{% url 'actors:all_actors' %}">Reset</a>
 </form>
-
+<div class="actors-grid">
 {% for actor in actors %}
 
     <div class="card">
@@ -35,5 +35,5 @@
     <p>No actors found.</p>
 
 {% endfor %}
-
+</div>
 {% endblock %}

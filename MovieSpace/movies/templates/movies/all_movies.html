@@ -37,7 +37,7 @@
     <a href="{% url 'movies:all_movies' %}">Reset</a>
 
 </form>
-
+<div class="movies-grid">
 {% for movie in movies %}
 
     <div class="card">
@@ -63,5 +63,5 @@
     <p>No movies found.</p>
 
 {% endfor %}
-
+</div>
 {% endblock %}
