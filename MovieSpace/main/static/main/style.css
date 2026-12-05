@@ -1,0 +1,140 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #141414;
+    color: white;
+}
+
+
+
+nav {
+    background-color: #080808;
+    padding: 20px 50px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+nav h1 {
+    color: #f5c518;
+    margin: 0;
+    margin-right: auto;
+}
+
+nav a {
+    color: white;
+    font-size: 18px;
+}
+
+nav a:hover {
+    color: #f5c518;
+}
+
+
+
+main {
+    width: 90%;
+    margin: 30px auto;
+    min-height: 75vh;
+}
+
+h1, h2, h3 {
+    color: #f5c518;
+}
+
+p {
+    line-height: 1.6;
+}
+
+a {
+    color: #f5c518;
+    text-decoration: none;
+}
+
+a:hover {
+    color: white;
+}
+
+/* Cards */
+
+.card {
+    display: inline-block;
+    vertical-align: top;
+    background-color: #222222;
+    width: 220px;
+    padding: 15px;
+    margin: 10px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.card:hover {
+    background-color: #303030;
+}
+
+img {
+    border-radius: 8px;
+}
+
+/* Forms */
+
+form {
+    background-color: #222222;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 8px;
+}
+
+input, select, textarea {
+    background-color: #333333;
+    color: white;
+    padding: 10px;
+    border: 1px solid #555555;
+    border-radius: 5px;
+    margin: 5px;
+}
+
+textarea {
+    width: 400px;
+}
+
+button {
+    background-color: #f5c518;
+    color: black;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: #d4a900;
+}
+
+/* Divider */
+
+hr {
+    border: none;
+    border-top: 1px solid #444444;
+    margin: 30px 0;
+}
+
+
+
+footer {
+    background-color: #080808;
+    color: #aaaaaa;
+    text-align: center;
+    padding: 20px;
+}

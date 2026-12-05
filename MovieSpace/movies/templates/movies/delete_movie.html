@@ -1,21 +1,92 @@
 {% extends 'main/base.html' %}
 
-{% block title %}Delete Movie{% endblock %}
+{% block title %}{{ movie.title }}{% endblock %}
 
 {% block content %}
 
-<h1>Delete Movie</h1>
+<h1>{{ movie.title }}</h1>
 
-<p>Are you sure you want to delete {{ movie.title }}?</p>
+{% if movie.featured_image %}
+    <img src="{{ movie.featured_image.url }}" width="250">
+{% endif %}
+
+<p>{{ movie.description }}</p>
+
+<p>Release Year: {{ movie.release_year }}</p>
+<p>Category: {{ movie.get_category_display }}</p>
+<p>Age Rating: {{ movie.get_age_rating_display }}</p>
+
+<a href="{% url 'movies:edit_movie' movie.id %}">Edit Movie</a>
+
+<a href="{% url 'movies:delete_movie' movie.id %}">Delete Movie</a>
+
+<hr>
+
+<h2>Movie Gallery</h2>
+
+{% for image in images %}
+
+    <img src="{{ image.image.url }}" width="200">
+
+{% empty %}
+
+    <p>No images found.</p>
+
+{% endfor %}
+
+<hr>
+
+<h2>Cast</h2>
+
+{% for actor in movie.cast.all %}
+
+    <div class="card">
+
+        {% if actor.avatar %}
+            <img src="{{ actor.avatar.url }}" width="100">
+        {% endif %}
+
+        <a href="{% url 'actors:actor_detail' actor.id %}">
+            {{ actor.name }}
+        </a>
+
+    </div>
+
+{% empty %}
+
+    <p>No actors found.</p>
+
+{% endfor %}
+
+<hr>
+
+<h2>Reviews</h2>
+
+{% for review in reviews %}
+
+    <div class="card">
+        <p>Score: {{ review.score }}/5</p>
+        <p>{{ review.text }}</p>
+    </div>
+
+{% empty %}
+
+    <p>No reviews yet.</p>
+
+{% endfor %}
+
+<h2>Add Review</h2>
 
 <form method="POST">
 
     {% csrf_token %}
 
-    <button type="submit">Delete</button>
+    {{ form.as_p }}
 
-    <a href="{% url 'movies:movie_detail' movie.id %}">Cancel</a>
+    <button type="submit">Add Review</button>
 
 </form>
+
+<a href="{% url 'movies:all_movies' %}">Back to Movies</a>
 
 {% endblock %}

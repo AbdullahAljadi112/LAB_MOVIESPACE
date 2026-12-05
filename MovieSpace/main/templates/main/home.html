@@ -6,22 +6,90 @@
 
 <h1>Welcome to MovieSpace</h1>
 
+<p>Discover movies, actors and reviews.</p>
+
 <h2>Latest Movies</h2>
 
 {% for movie in movies %}
-    <p>{{ movie }}</p>
+
+    <div class="card">
+
+        {% if movie.featured_image %}
+            <img src="{{ movie.featured_image.url }}" width="150">
+        {% endif %}
+
+        <h3>
+            <a href="{% url 'movies:movie_detail' movie.id %}">
+                {{ movie.title }}
+            </a>
+        </h3>
+
+        <p>{{ movie.release_year }}</p>
+
+    </div>
+
+{% empty %}
+
+    <p>No movies found.</p>
+
 {% endfor %}
+
+<a href="{% url 'movies:all_movies' %}">View All Movies</a>
+
+<hr>
 
 <h2>Top Actors</h2>
 
 {% for actor in actors %}
-    <p>{{ actor }}</p>
+
+    <div class="card">
+
+        {% if actor.avatar %}
+            <img src="{{ actor.avatar.url }}" width="150">
+        {% endif %}
+
+        <h3>
+            <a href="{% url 'actors:actor_detail' actor.id %}">
+                {{ actor.name }}
+            </a>
+        </h3>
+
+        <p>Movies: {{ actor.movie_count }}</p>
+
+    </div>
+
+{% empty %}
+
+    <p>No actors found.</p>
+
 {% endfor %}
+
+<a href="{% url 'actors:all_actors' %}">View All Actors</a>
+
+<hr>
 
 <h2>Latest Reviews</h2>
 
 {% for review in reviews %}
-    <p>{{ review }}</p>
+
+    <div class="card">
+
+        <h3>
+            <a href="{% url 'movies:movie_detail' review.movie.id %}">
+                {{ review.movie.title }}
+            </a>
+        </h3>
+
+        <p>Score: {{ review.score }}/5</p>
+
+        <p>{{ review.text }}</p>
+
+    </div>
+
+{% empty %}
+
+    <p>No reviews yet.</p>
+
 {% endfor %}
 
 {% endblock %}

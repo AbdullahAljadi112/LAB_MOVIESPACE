@@ -12,16 +12,26 @@
 
 <p>{{ actor.bio }}</p>
 
+<a href="{% url 'actors:edit_actor' actor.id %}">Edit Actor</a>
+
+<a href="{% url 'actors:delete_actor' actor.id %}">Delete Actor</a>
+
 <h2>Movies</h2>
 
 {% for movie in actor.movies.all %}
+
     <p>
         <a href="{% url 'movies:movie_detail' movie.id %}">
             {{ movie.title }}
         </a>
     </p>
+
 {% empty %}
+
     <p>No movies found.</p>
+
 {% endfor %}
+
+<a href="{% url 'actors:all_actors' %}">Back to Actors</a>
 
 {% endblock %}

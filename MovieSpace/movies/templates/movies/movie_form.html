@@ -1,10 +1,10 @@
 {% extends 'main/base.html' %}
 
-{% block title %}Movie Form{% endblock %}
+{% block title %}{{ title }}{% endblock %}
 
 {% block content %}
 
-<h1>Movie Form</h1>
+<h1>{{ title }}</h1>
 
 <form method="POST" enctype="multipart/form-data">
 
@@ -12,8 +12,48 @@
 
     {{ form.as_p }}
 
-    <button type="submit">Save</button>
+    <button type="submit" name="save_movie">Save</button>
+
+    <a href="{% url 'movies:all_movies' %}">Cancel</a>
 
 </form>
+
+{% if movie %}
+
+    <hr>
+
+    <h2>Movie Gallery</h2>
+
+    {% for image in images %}
+
+        <img src="{{ image.image.url }}" width="150">
+
+        <form method="POST" action="{% url 'movies:delete_movie_image' movie.id image.id %}">
+
+            {% csrf_token %}
+
+            <button type="submit">Delete Image</button>
+
+        </form>
+
+    {% empty %}
+
+        <p>No images found.</p>
+
+    {% endfor %}
+
+    <h2>Add Image</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        {{ image_form.as_p }}
+
+        <button type="submit" name="add_image">Add Image</button>
+
+    </form>
+
+{% endif %}
 
 {% endblock %}

@@ -1,8 +1,12 @@
+{% load static %}
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <title>{% block title %}MovieSpace{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'main/style.css' %}">
 </head>
 <body>
 
@@ -14,12 +18,10 @@
         <a href="{% url 'actors:all_actors' %}">Actors</a>
     </nav>
 
-    <hr>
-
-    {% block content %}
-    {% endblock %}
-
-    <hr>
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
 
     <footer>
         <p>MovieSpace | Developed by Abdullah</p>

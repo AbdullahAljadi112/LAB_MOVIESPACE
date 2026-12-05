@@ -6,10 +6,57 @@
 
 <h1>All Movies</h1>
 
+<a href="{% url 'movies:add_movie' %}">Add Movie</a>
+
+<form method="GET">
+
+    <input type="text" name="search" value="{{ search }}" placeholder="Search movies">
+
+    <select name="category">
+        <option value="">All Categories</option>
+
+        {% for value, label in categories %}
+            <option value="{{ value }}" {% if category == value %}selected{% endif %}>
+                {{ label }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <select name="age_rating">
+        <option value="">All Age Ratings</option>
+
+        {% for value, label in age_ratings %}
+            <option value="{{ value }}" {% if age_rating == value %}selected{% endif %}>
+                {{ label }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <button type="submit">Search</button>
+
+    <a href="{% url 'movies:all_movies' %}">Reset</a>
+
+</form>
+
 {% for movie in movies %}
 
-    <h2>{{ movie.title }}</h2>
-    <p>{{ movie.release_year }}</p>
+    <div class="card">
+
+        {% if movie.featured_image %}
+            <img src="{{ movie.featured_image.url }}" width="150">
+        {% endif %}
+
+        <h2>
+            <a href="{% url 'movies:movie_detail' movie.id %}">
+                {{ movie.title }}
+            </a>
+        </h2>
+
+        <p>{{ movie.release_year }}</p>
+        <p>{{ movie.get_category_display }}</p>
+        <p>{{ movie.get_age_rating_display }}</p>
+
+    </div>
 
 {% empty %}
 

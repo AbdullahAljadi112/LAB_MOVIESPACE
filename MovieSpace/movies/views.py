@@ -40,12 +40,13 @@ def movie_detail(request, movie_id):
             review = form.save(commit=False)
             review.movie = movie
             review.save()
-            return redirect('movie_detail', movie_id=movie.id)
+            return redirect('movies:movie_detail', movie_id=movie.id)
 
     return render(request, 'movies/movie_detail.html', {
         'movie': movie,
         'form': form,
-        'reviews': movie.reviews.order_by('-created_at')
+        'reviews': movie.reviews.order_by('-created_at'),
+        'images': MovieImage.objects.filter(movie=movie)
     })
 
 
@@ -57,10 +58,11 @@ def add_movie(request):
 
         if form.is_valid():
             form.save()
-            return redirect('all_movies')
+            return redirect('movies:all_movies')
 
-    return render(request, 'movies/add_movie.html', {
-        'form': form
+    return render(request, 'movies/movie_form.html', {
+        'form': form,
+        'title': 'Add Movie'
     })
 
 
@@ -76,7 +78,7 @@ def edit_movie(request, movie_id):
 
             if form.is_valid():
                 form.save()
-                return redirect('movie_detail', movie_id=movie.id)
+                return redirect('movies:movie_detail', movie_id=movie.id)
 
         elif 'add_image' in request.POST:
             image_form = MovieImageForm(request.POST, request.FILES)
@@ -85,12 +87,14 @@ def edit_movie(request, movie_id):
                 image = image_form.save(commit=False)
                 image.movie = movie
                 image.save()
-                return redirect('edit_movie', movie_id=movie.id)
+                return redirect('movies:edit_movie', movie_id=movie.id)
 
-    return render(request, 'movies/edit_movie.html', {
+    return render(request, 'movies/movie_form.html', {
         'movie': movie,
         'form': form,
-        'image_form': image_form
+        'image_form': image_form,
+        'images': MovieImage.objects.filter(movie=movie),
+        'title': 'Edit Movie'
     })
 
 
@@ -99,7 +103,7 @@ def delete_movie(request, movie_id):
 
     if request.method == 'POST':
         movie.delete()
-        return redirect('all_movies')
+        return redirect('movies:all_movies')
 
     return render(request, 'movies/delete_movie.html', {
         'movie': movie
@@ -114,4 +118,4 @@ def delete_movie_image(request, movie_id, image_id):
     if request.method == 'POST':
         image.delete()
 
-    return redirect('edit_movie', movie_id=movie_id)
+    return redirect('movies:edit_movie', movie_id=movie_id)
