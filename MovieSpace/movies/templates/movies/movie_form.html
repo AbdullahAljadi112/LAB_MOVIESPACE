@@ -24,23 +24,31 @@
 
     <h2>Movie Gallery</h2>
 
-    {% for image in images %}
+    <div class="gallery-grid">
 
-        <img src="{{ image.image.url }}" width="150">
+        {% for image in images %}
 
-        <form method="POST" action="{% url 'movies:delete_movie_image' movie.id image.id %}">
+            <div class="gallery-card">
 
-            {% csrf_token %}
+                <img src="{{ image.image.url }}">
 
-            <button type="submit">Delete Image</button>
+                <form method="POST" action="{% url 'movies:delete_movie_image' movie.id image.id %}">
 
-        </form>
+                    {% csrf_token %}
 
-    {% empty %}
+                    <button type="submit">Delete Image</button>
 
-        <p>No images found.</p>
+                </form>
 
-    {% endfor %}
+            </div>
+
+        {% empty %}
+
+            <p>No images found.</p>
+
+        {% endfor %}
+
+    </div>
 
     <h2>Add Image</h2>
 

@@ -9,8 +9,6 @@ body {
     color: white;
 }
 
-
-
 nav {
     background-color: #080808;
     padding: 20px 50px;
@@ -34,8 +32,6 @@ nav a:hover {
     color: #f5c518;
 }
 
-
-
 main {
     width: 90%;
     margin: 30px auto;
@@ -58,8 +54,6 @@ a {
 a:hover {
     color: white;
 }
-
-/* Cards */
 
 .card {
     display: inline-block;
@@ -85,8 +79,6 @@ a:hover {
 img {
     border-radius: 8px;
 }
-
-/* Forms */
 
 form {
     background-color: #222222;
@@ -122,15 +114,11 @@ button:hover {
     background-color: #d4a900;
 }
 
-/* Divider */
-
 hr {
     border: none;
     border-top: 1px solid #444444;
     margin: 30px 0;
 }
-
-
 
 footer {
     background-color: #080808;
@@ -138,6 +126,7 @@ footer {
     text-align: center;
     padding: 20px;
 }
+
 .actors-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -165,6 +154,7 @@ footer {
     align-items: center;
     justify-content: center;
 }
+
 .movies-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -191,4 +181,212 @@ footer {
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+.gallery-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.gallery-card {
+    width: 220px;
+    background-color: #222222;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.gallery-card img {
+    width: 200px;
+    height: 130px;
+    object-fit: cover;
+    display: block;
+}
+
+.gallery-card form {
+    padding: 0;
+    margin: 10px 0 0;
+}
+
+.gallery-card button {
+    padding: 8px 15px;
+    font-size: 14px;
+}
+
+.star-rating {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    direction: ltr;
+    gap: 5px;
+    margin: 0 0 15px;
+}
+
+form p:has(+ .star-rating) {
+    margin-bottom: 0;
+}
+
+.star-rating input {
+    position: absolute;
+    opacity: 0;
+}
+
+.star-rating label {
+    font-size: 35px;
+    color: #666666;
+    cursor: pointer;
+}
+
+.star-rating input:checked + label,
+.star-rating label:has(~ input:checked) {
+    color: #f5c518;
+}
+
+.star-rating:hover label {
+    color: #666666;
+}
+
+.star-rating label:hover,
+.star-rating label:has(~ label:hover) {
+    color: #f5c518;
+}
+
+.star-rating input:focus-visible + label {
+    outline: 2px solid white;
+}
+
+.review-stars {
+    color: #f5c518;
+    font-size: 25px;
+}
+
+.empty-star {
+    color: #666666;
+}
+
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 220px);
+    gap: 20px;
+}
+
+.reviews-grid .card {
+    width: 100%;
+    height: 230px;
+    margin: 0;
+    overflow-y: auto;
+}
+.movie-details {
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+    background-color: #222222;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.movie-poster {
+    width: 300px;
+    height: 450px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.movie-info {
+    flex: 1;
+    text-align: left;
+    padding: 10px;
+}
+
+.movie-info p {
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.movie-info strong {
+    color: #f5c518;
+}
+
+.movie-info h2 {
+    margin-top: 30px;
+}
+
+.movie-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.movie-actions a {
+    background-color: #f5c518;
+    color: black;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.movie-actions a:hover {
+    background-color: #d4a900;
+}
+
+.movie-actions a:last-child {
+    background-color: #b22222;
+    color: white;
+}
+
+.movie-actions a:last-child:hover {
+    background-color: #8b0000;
+}
+
+.gallery-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.gallery-card {
+    width: 420px;
+    padding: 10px;
+    background-color: #222222;
+    border-radius: 10px;
+}
+
+.gallery-card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+.gallery-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 20px;
+    padding-bottom: 15px;
+}
+
+.gallery-card {
+    flex-shrink: 0;
+    width: 420px;
+}
+
+.gallery-card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+
+.gallery-grid::-webkit-scrollbar {
+    height: 8px;
+}
+
+.gallery-grid::-webkit-scrollbar-track {
+    background-color: #222222;
+    border-radius: 10px;
+}
+
+.gallery-grid::-webkit-scrollbar-thumb {
+    background-color: #f5c518;
+    border-radius: 10px;
 }

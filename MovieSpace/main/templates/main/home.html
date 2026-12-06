@@ -15,7 +15,9 @@
     <div class="card">
 
         {% if movie.featured_image %}
-            <img src="{{ movie.featured_image.url }}" width="150">
+            <a href="{% url 'movies:movie_detail' movie.id %}">
+                <img src="{{ movie.featured_image.url }}" width="150">
+            </a>
         {% endif %}
 
         <h3>
@@ -45,7 +47,9 @@
     <div class="card">
 
         {% if actor.avatar %}
-            <img src="{{ actor.avatar.url }}" width="150">
+            <a href="{% url 'actors:actor_detail' actor.id %}">
+                <img src="{{ actor.avatar.url }}" width="150">
+            </a>
         {% endif %}
 
         <h3>
@@ -70,26 +74,38 @@
 
 <h2>Latest Reviews</h2>
 
-{% for review in reviews %}
+<div class="reviews-grid">
 
-    <div class="card">
+    {% for review in reviews %}
 
-        <h3>
-            <a href="{% url 'movies:movie_detail' review.movie.id %}">
-                {{ review.movie.title }}
-            </a>
-        </h3>
+        <div class="card">
 
-        <p>Score: {{ review.score }}/5</p>
+            <h3>
+                <a href="{% url 'movies:movie_detail' review.movie.id %}">
+                    {{ review.movie.title }}
+                </a>
+            </h3>
 
-        <p>{{ review.text }}</p>
+            <p class="review-stars">
+                {% for star in "12345" %}
+                    {% if forloop.counter <= review.score %}
+                        ★
+                    {% else %}
+                        <span class="empty-star">☆</span>
+                    {% endif %}
+                {% endfor %}
+            </p>
 
-    </div>
+            <p>{{ review.text }}</p>
 
-{% empty %}
+        </div>
 
-    <p>No reviews yet.</p>
+    {% empty %}
 
-{% endfor %}
+        <p>No reviews yet.</p>
+
+    {% endfor %}
+
+</div>
 
 {% endblock %}

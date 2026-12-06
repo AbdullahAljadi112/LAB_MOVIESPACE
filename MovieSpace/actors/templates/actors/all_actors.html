@@ -18,10 +18,11 @@
 
     <div class="card">
 
-        {% if actor.avatar %}
-            <img src="{{ actor.avatar.url }}" width="150">
-        {% endif %}
-
+       {% if actor.avatar %}
+    <a href="{% url 'actors:actor_detail' actor.id %}">
+        <img src="{{ actor.avatar.url }}" width="150">
+    </a>
+{% endif %}
         <h2>
             <a href="{% url 'actors:actor_detail' actor.id %}">
                 {{ actor.name }}

@@ -13,24 +13,40 @@
 <p>{{ actor.bio }}</p>
 
 <a href="{% url 'actors:edit_actor' actor.id %}">Edit Actor</a>
-
+|
 <a href="{% url 'actors:delete_actor' actor.id %}">Delete Actor</a>
+
+<hr>
 
 <h2>Movies</h2>
 
 {% for movie in actor.movies.all %}
 
-    <p>
-        <a href="{% url 'movies:movie_detail' movie.id %}">
-            {{ movie.title }}
-        </a>
-    </p>
+    <div class="card">
+
+        {% if movie.featured_image %}
+            <a href="{% url 'movies:movie_detail' movie.id %}">
+                <img src="{{ movie.featured_image.url }}">
+            </a>
+        {% endif %}
+
+        <h3>
+            <a href="{% url 'movies:movie_detail' movie.id %}">
+                {{ movie.title }}
+            </a>
+        </h3>
+
+        <p>{{ movie.release_year }}</p>
+
+    </div>
 
 {% empty %}
 
     <p>No movies found.</p>
 
 {% endfor %}
+
+<hr>
 
 <a href="{% url 'actors:all_actors' %}">Back to Actors</a>
 

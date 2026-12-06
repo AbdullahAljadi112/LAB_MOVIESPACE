@@ -43,8 +43,10 @@
     <div class="card">
 
         {% if movie.featured_image %}
-            <img src="{{ movie.featured_image.url }}" width="150">
-        {% endif %}
+    <a href="{% url 'movies:movie_detail' movie.id %}">
+        <img src="{{ movie.featured_image.url }}">
+    </a>
+{% endif %}
 
         <h2>
             <a href="{% url 'movies:movie_detail' movie.id %}">

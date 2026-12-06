@@ -10,6 +10,12 @@ class MovieForm(forms.ModelForm):
 
 
 class ReviewForm(forms.ModelForm):
+    score = forms.TypedChoiceField(
+        choices=[(1, '★'), (2, '★'), (3, '★'), (4, '★'), (5, '★')],
+        widget=forms.RadioSelect,
+        coerce=int
+    )
+
     class Meta:
         model = Review
         fields = ['text', 'score']
