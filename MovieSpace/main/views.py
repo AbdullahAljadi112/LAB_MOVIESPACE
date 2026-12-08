@@ -1,11 +1,13 @@
 from django.shortcuts import render
-from django.db.models import Count
+from django.db.models import Count, Avg
 from movies.models import Movie, Review
 from actors.models import Actor
 
 
 def home(request):
-    movies = Movie.objects.order_by('-release_year')[:3]
+    movies = Movie.objects.annotate(
+        average_rating=Avg('reviews__score')
+    ).order_by('-release_year')[:3]
 
     actors = Actor.objects.annotate(
         movie_count=Count('movies')

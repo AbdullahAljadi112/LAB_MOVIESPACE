@@ -20,6 +20,18 @@
 
         <p><strong>Age Rating:</strong> {{ movie.get_age_rating_display }}</p>
 
+        <p>
+            <strong>Average Rating:</strong>
+
+            {% if average_rating %}
+                <span class="average-rating">
+                    ★ {{ average_rating|floatformat:1 }} / 5
+                </span>
+            {% else %}
+                No ratings yet.
+            {% endif %}
+        </p>
+
         <h2>Description</h2>
 
         <p>{{ movie.description }}</p>

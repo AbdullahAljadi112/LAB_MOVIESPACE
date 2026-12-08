@@ -27,7 +27,13 @@
         </h3>
 
         <p>{{ movie.release_year }}</p>
-
+        <p class="average-rating">
+            {% if movie.average_rating %}
+                ★ {{ movie.average_rating|floatformat:1 }} / 5
+            {% else %}
+                No ratings yet.
+            {% endif %}
+        </p>
     </div>
 
 {% empty %}

@@ -12,9 +12,17 @@
 
 <p>{{ actor.bio }}</p>
 
-<a href="{% url 'actors:edit_actor' actor.id %}">Edit Actor</a>
-|
-<a href="{% url 'actors:delete_actor' actor.id %}">Delete Actor</a>
+<div class="actor-actions">
+
+    <a class="edit-btn" href="{% url 'actors:edit_actor' actor.id %}">
+        Edit Actor
+    </a>
+
+    <a class="delete-btn" href="{% url 'actors:delete_actor' actor.id %}">
+        Delete Actor
+    </a>
+
+</div>
 
 <hr>
 
