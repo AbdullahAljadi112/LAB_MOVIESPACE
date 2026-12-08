@@ -36,10 +36,12 @@
 
         <p>{{ movie.description }}</p>
 
-        <div class="movie-actions">
-            <a href="{% url 'movies:edit_movie' movie.id %}">Edit Movie</a>
-            <a href="{% url 'movies:delete_movie' movie.id %}">Delete Movie</a>
-        </div>
+        {% if user.is_superuser %}
+            <div class="movie-actions">
+                <a href="{% url 'movies:edit_movie' movie.id %}">Edit Movie</a>
+                <a href="{% url 'movies:delete_movie' movie.id %}">Delete Movie</a>
+            </div>
+        {% endif %}
 
     </div>
 
@@ -95,6 +97,16 @@
 
 {% for review in reviews %}
 
+    <p>
+        <strong>
+            {% if review.user %}
+                {{ review.user.username }}
+            {% else %}
+                Anonymous
+            {% endif %}
+        </strong>
+    </p>
+
     <p class="review-stars">
         {% for star in "12345" %}
             {% if forloop.counter <= review.score %}
@@ -111,31 +123,45 @@
     <p>No reviews yet.</p>
 {% endfor %}
 
-<h2>Add Review</h2>
+<hr>
 
-<form method="POST">
+{% if user.is_authenticated %}
 
-    {% csrf_token %}
+    <h2>Add Review</h2>
 
-    <p>Review:</p>
+    <form method="POST">
 
-    {{ form.text }}
-    {{ form.text.errors }}
+        {% csrf_token %}
 
-    <p>Score:</p>
+        <p>Review:</p>
 
-    <div class="star-rating">
-        {% for radio in form.score %}
-            {{ radio.tag }}
-            <label for="{{ radio.id_for_label }}" title="{{ forloop.counter }} stars">★</label>
-        {% endfor %}
-    </div>
+        {{ form.text }}
+        {{ form.text.errors }}
 
-    {{ form.score.errors }}
+        <p>Score:</p>
 
-    <button type="submit">Add Review</button>
+        <div class="star-rating">
+            {% for radio in form.score %}
+                {{ radio.tag }}
+                <label for="{{ radio.id_for_label }}" title="{{ forloop.counter }} stars">★</label>
+            {% endfor %}
+        </div>
 
-</form>
+        {{ form.score.errors }}
+
+        <button type="submit">Add Review</button>
+
+    </form>
+
+{% else %}
+
+    <p>
+        Please <a href="{% url 'accounts:signin' %}">Sign In</a>
+        or <a href="{% url 'accounts:signup' %}">Sign Up</a>
+        to add a review and rate this movie.
+    </p>
+
+{% endif %}
 
 <a href="{% url 'movies:all_movies' %}">Back to Movies</a>
 

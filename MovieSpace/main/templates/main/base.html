@@ -16,6 +16,22 @@
         <a href="{% url 'main:home' %}">Home</a>
         <a href="{% url 'movies:all_movies' %}">Movies</a>
         <a href="{% url 'actors:all_actors' %}">Actors</a>
+
+        {% if user.is_authenticated %}
+
+            <span>Welcome, {{ user.username }}</span>
+
+            <form method="POST" action="{% url 'accounts:signout' %}">
+                {% csrf_token %}
+                <button class="signout-btn" type="submit">Sign Out</button>
+            </form>
+
+        {% else %}
+
+            <a href="{% url 'accounts:signin' %}">Sign In</a>
+            <a href="{% url 'accounts:signup' %}">Sign Up</a>
+
+        {% endif %}
     </nav>
 
     <main>

@@ -4,6 +4,8 @@ from .forms import MovieForm, ReviewForm, MovieImageForm
 from django.core.paginator import Paginator
 from django.db.models import Avg
 from django.contrib import messages
+from django.contrib.auth.decorators import user_passes_test
+
 
 def all_movies(request):
     movies = Movie.objects.annotate(
@@ -43,11 +45,17 @@ def movie_detail(request, movie_id):
     form = ReviewForm()
 
     if request.method == 'POST':
+
+        if not request.user.is_authenticated:
+            messages.error(request, 'Please sign in to add a review.')
+            return redirect('accounts:signin')
+
         form = ReviewForm(request.POST)
 
         if form.is_valid():
             review = form.save(commit=False)
             review.movie = movie
+            review.user = request.user
             review.save()
             messages.success(request, 'Review added successfully!')
             return redirect('movies:movie_detail', movie_id=movie.id)
@@ -62,6 +70,8 @@ def movie_detail(request, movie_id):
         'average_rating': average_rating
     })
 
+
+@user_passes_test(lambda user: user.is_superuser, login_url='accounts:signin')
 def add_movie(request):
     form = MovieForm()
 
@@ -78,6 +88,8 @@ def add_movie(request):
         'title': 'Add Movie'
     })
 
+
+@user_passes_test(lambda user: user.is_superuser, login_url='accounts:signin')
 def edit_movie(request, movie_id):
     movie = get_object_or_404(Movie, id=movie_id)
     form = MovieForm(instance=movie)
@@ -111,6 +123,8 @@ def edit_movie(request, movie_id):
         'title': 'Edit Movie'
     })
 
+
+@user_passes_test(lambda user: user.is_superuser, login_url='accounts:signin')
 def delete_movie(request, movie_id):
     movie = get_object_or_404(Movie, id=movie_id)
 
@@ -124,6 +138,7 @@ def delete_movie(request, movie_id):
     })
 
 
+@user_passes_test(lambda user: user.is_superuser, login_url='accounts:signin')
 def delete_movie_image(request, movie_id, image_id):
     image = get_object_or_404(
         MovieImage, id=image_id, movie_id=movie_id

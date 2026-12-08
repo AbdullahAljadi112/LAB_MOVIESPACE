@@ -6,7 +6,9 @@
 
 <h1>All Movies</h1>
 
-<a href="{% url 'movies:add_movie' %}">Add Movie</a>
+{% if user.is_superuser %}
+    <a href="{% url 'movies:add_movie' %}">Add Movie</a>
+{% endif %}
 
 <form method="GET">
 
