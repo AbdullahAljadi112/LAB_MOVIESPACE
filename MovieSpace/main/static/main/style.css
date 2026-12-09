@@ -527,3 +527,77 @@ form p:has(+ .star-rating) {
     border-radius: 5px;
     cursor: pointer;
 }
+.profile-container {
+    width: 450px;
+    margin: 40px auto;
+    padding: 25px;
+    background: #222;
+    border-radius: 10px;
+}
+
+.profile-container h1 {
+    text-align: center;
+}
+
+.profile-container img {
+    display: block;
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin: 20px auto;
+    border: 3px solid #f5c518;
+}
+
+.profile-container input,
+.profile-container textarea {
+    width: 100%;
+    padding: 10px;
+    background: #333;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+.profile-container textarea {
+    height: 100px;
+}
+
+.profile-container button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    background: #f5c518;
+    color: black;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.review-card {
+    background: #222;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+}
+
+.review-user a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #f5c518;
+    text-decoration: none;
+}
+
+.review-user a:hover {
+    text-decoration: underline;
+}
+
+.review-avatar {
+    width: 45px;
+    height: 45px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #f5c518;
+}

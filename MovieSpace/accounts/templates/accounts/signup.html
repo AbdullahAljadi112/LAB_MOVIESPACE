@@ -3,26 +3,36 @@
 {% block title %}Sign Up{% endblock %}
 
 {% block content %}
+
 <div class="auth-container">
-<h1>Sign Up</h1>
 
-<form method="POST">
+    <h1>Sign Up</h1>
 
-    {% csrf_token %}
+    <form method="POST">
 
-    <p>Username:</p>
-    <input type="text" name="username" required>
+        {% csrf_token %}
 
-    <p>Password:</p>
-    <input type="password" name="password" required>
+        <p>First Name:</p>
+        <input type="text" name="first_name" required>
 
-    <button type="submit">Sign Up</button>
+        <p>Last Name:</p>
+        <input type="text" name="last_name" required>
 
-</form>
+        <p>Username:</p>
+        <input type="text" name="username" required>
 
-<p>
-    Already have an account?
-    <a href="{% url 'accounts:signin' %}">Sign In</a>
-</p>
+        <p>Password:</p>
+        <input type="password" name="password" required>
+
+        <button type="submit">Sign Up</button>
+
+    </form>
+
+    <p>
+        Already have an account?
+        <a href="{% url 'accounts:signin' %}">Sign In</a>
+    </p>
+
 </div>
+
 {% endblock %}

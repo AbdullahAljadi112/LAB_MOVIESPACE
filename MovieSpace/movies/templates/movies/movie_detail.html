@@ -97,27 +97,44 @@
 
 {% for review in reviews %}
 
-    <p>
-        <strong>
+    <div class="review-card">
+
+        <div class="review-user">
+
             {% if review.user %}
-                {{ review.user.username }}
-            {% else %}
-                Anonymous
-            {% endif %}
-        </strong>
-    </p>
 
-    <p class="review-stars">
-        {% for star in "12345" %}
-            {% if forloop.counter <= review.score %}
-                ★
-            {% else %}
-                ☆
-            {% endif %}
-        {% endfor %}
-    </p>
+                <a href="{% url 'accounts:public_profile' review.user.id %}">
 
-    <p>{{ review.text }}</p>
+                    {% if review.user.account.avatar %}
+                        <img class="review-avatar"
+                             src="{{ review.user.account.avatar.url }}">
+                    {% endif %}
+
+                    <strong>{{ review.user.username }}</strong>
+
+                </a>
+
+            {% else %}
+
+                <strong>Anonymous</strong>
+
+            {% endif %}
+
+        </div>
+
+        <p class="review-stars">
+            {% for star in "12345" %}
+                {% if forloop.counter <= review.score %}
+                    ★
+                {% else %}
+                    ☆
+                {% endif %}
+            {% endfor %}
+        </p>
+
+        <p>{{ review.text }}</p>
+
+    </div>
 
 {% empty %}
     <p>No reviews yet.</p>

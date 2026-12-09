@@ -1,26 +1,37 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.models import User
-from django.contrib.auth import authenticate, login
-from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
+from django.contrib import messages
+from .models import Account
+from django.contrib.auth.decorators import login_required
+from movies.models import Review
 
 
 def signup(request):
     if request.method == 'POST':
+        first_name = request.POST.get('first_name')
+        last_name = request.POST.get('last_name')
         username = request.POST.get('username')
         password = request.POST.get('password')
 
-        if not username or not password:
+        if not first_name or not last_name or not username or not password:
             messages.error(request, 'All fields are required.')
 
         elif User.objects.filter(username=username).exists():
             messages.error(request, 'Username already exists.')
 
         else:
-            User.objects.create_user(
+            user = User.objects.create_user(
                 username=username,
                 password=password
             )
+
+            Account.objects.create(
+                user=user,
+                first_name=first_name,
+                last_name=last_name
+            )
+
             messages.success(request, 'Account created successfully!')
             return redirect('accounts:signin')
 
@@ -47,9 +58,52 @@ def signin(request):
             messages.error(request, 'Invalid username or password.')
 
     return render(request, 'accounts/signin.html')
+
+
 def signout(request):
     if request.method == 'POST':
         logout(request)
         messages.success(request, 'Signed out successfully!')
 
     return redirect('main:home')
+
+
+@login_required(login_url='accounts:signin')
+def profile(request):
+    account, created = Account.objects.get_or_create(
+        user=request.user
+    )
+
+    if request.method == 'POST':
+        account.first_name = request.POST.get('first_name')
+        account.last_name = request.POST.get('last_name')
+        account.about = request.POST.get('about')
+        account.twitter_link = request.POST.get('twitter_link')
+
+        if request.FILES.get('avatar'):
+            account.avatar = request.FILES.get('avatar')
+
+        account.save()
+
+        messages.success(request, 'Profile updated successfully!')
+        return redirect('accounts:profile')
+
+    return render(request, 'accounts/profile.html', {
+        'account': account
+    })
+
+
+def public_profile(request, user_id):
+    profile_user = get_object_or_404(User, id=user_id)
+
+    account = Account.objects.filter(user=profile_user).first()
+
+    reviews = Review.objects.filter(
+        user=profile_user
+    ).order_by('-created_at')
+
+    return render(request, 'accounts/public_profile.html', {
+        'account': account,
+        'profile_user': profile_user,
+        'reviews': reviews
+    })
