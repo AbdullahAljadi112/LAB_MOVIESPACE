@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate, login, logout
 from django.contrib import messages
+from django.db import transaction, IntegrityError
 from .models import Account
 from django.contrib.auth.decorators import login_required
 from movies.models import Review
@@ -21,19 +22,24 @@ def signup(request):
             messages.error(request, 'Username already exists.')
 
         else:
-            user = User.objects.create_user(
-                username=username,
-                password=password
-            )
+            try:
+                with transaction.atomic():
+                   user = User.objects.create_user(
+                    username=username,
+                    password=password
+                    )
 
-            Account.objects.create(
-                user=user,
-                first_name=first_name,
-                last_name=last_name
-            )
+                Account.objects.create(
+                    user=user,
+                    first_name=first_name,
+                    last_name=last_name
+                    )
 
-            messages.success(request, 'Account created successfully!')
-            return redirect('accounts:signin')
+                messages.success(request, 'Account created successfully!')
+                return redirect('accounts:signin')
+            except IntegrityError:
+              messages.error(request, 'Failed to create account.')
+
 
     return render(request, 'accounts/signup.html')
 
