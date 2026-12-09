@@ -19,6 +19,9 @@
 
         {% if user.is_authenticated %}
         <a href="{% url 'accounts:profile' %}">Profile</a>
+         {% if user.account.avatar %}
+            <img src="{{ user.account.avatar.url }}" class="nav-avatar">
+        {% endif %}
             <span>Welcome, {{ user.username }}</span>
 
             <form method="POST" action="{% url 'accounts:signout' %}">

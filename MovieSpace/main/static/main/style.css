@@ -601,3 +601,10 @@ form p:has(+ .star-rating) {
     border-radius: 50%;
     border: 2px solid #f5c518;
 }
+.nav-avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #f5c518;
+}
