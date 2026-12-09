@@ -608,3 +608,33 @@ form p:has(+ .star-rating) {
     object-fit: cover;
     border: 2px solid #f5c518;
 }
+.d-flex {
+    display: flex;
+}
+
+.justify-content-between {
+    justify-content: space-between;
+}
+
+.align-items-start {
+    align-items: flex-start;
+}
+
+.bi-bookmark-plus,
+.bi-bookmark-check-fill {
+    font-size: 30px;
+    color: #f5c518;
+    cursor: pointer;
+}
+.bookmark-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+.bookmarks-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    justify-items: center;
+}

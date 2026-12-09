@@ -3,9 +3,9 @@ from django.contrib.auth.models import User
 from django.contrib.auth import authenticate, login, logout
 from django.contrib import messages
 from django.db import transaction, IntegrityError
-from .models import Account
+from .models import Account, Bookmark
 from django.contrib.auth.decorators import login_required
-from movies.models import Review
+from movies.models import Review, Movie
 
 
 def signup(request):
@@ -73,31 +73,43 @@ def signout(request):
 
     return redirect('main:home')
 
-
 @login_required(login_url='accounts:signin')
 def profile(request):
+    account, created = Account.objects.get_or_create(user=request.user)
+
+    bookmarks = Bookmark.objects.filter(user=request.user)
+
+    return render(request, 'accounts/profile.html', {
+        'account': account,
+        'bookmarks': bookmarks
+    })
+@login_required(login_url='accounts:signin')
+def update_profile(request):
     account, created = Account.objects.get_or_create(
         user=request.user
     )
 
     if request.method == 'POST':
-        account.first_name = request.POST.get('first_name')
-        account.last_name = request.POST.get('last_name')
-        account.about = request.POST.get('about')
-        account.twitter_link = request.POST.get('twitter_link')
+        try:
+            with transaction.atomic():
+                account.first_name = request.POST.get('first_name')
+                account.last_name = request.POST.get('last_name')
+                account.about = request.POST.get('about')
+                account.twitter_link = request.POST.get('twitter_link')
 
-        if request.FILES.get('avatar'):
-            account.avatar = request.FILES.get('avatar')
+                if request.FILES.get('avatar'):
+                    account.avatar = request.FILES.get('avatar')
 
-        account.save()
+                account.save()
 
-        messages.success(request, 'Profile updated successfully!')
-        return redirect('accounts:profile')
+            messages.success(request, 'Profile updated successfully!')
+            return redirect('accounts:profile')
+        except IntegrityError:
+            messages.error(request, 'Failed to update profile.')
 
-    return render(request, 'accounts/profile.html', {
-        'account': account
-    })
-
+        return render(request, 'accounts/update_profile.html', {
+            'account': account
+        })
 
 def public_profile(request, user_id):
     profile_user = get_object_or_404(User, id=user_id)
@@ -113,3 +125,20 @@ def public_profile(request, user_id):
         'profile_user': profile_user,
         'reviews': reviews
     })
+@login_required(login_url='accounts:signin')
+def add_bookmark(request, movie_id):
+    movie = get_object_or_404(Movie, id=movie_id)
+
+    if request.method == 'POST':
+        bookmark, created = Bookmark.objects.get_or_create(
+            user=request.user,
+            movie=movie
+        )
+
+        if created:
+            messages.success(request, 'Movie bookmarked successfully!')
+        else:
+            bookmark.delete()
+            messages.success(request, 'Bookmark removed successfully!')
+
+    return redirect('movies:movie_detail', movie_id=movie.id)

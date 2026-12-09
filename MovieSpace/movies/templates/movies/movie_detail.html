@@ -4,7 +4,29 @@
 
 {% block content %}
 
-<h1>{{ movie.title }}</h1>
+<div class="d-flex justify-content-between align-items-start">
+
+    <h1>{{ movie.title }}</h1>
+
+    {% if user.is_authenticated %}
+
+        <form method="POST" action="{% url 'accounts:add_bookmark' movie.id %}">
+
+            {% csrf_token %}
+
+            <button type="submit" class="bookmark-btn" title="Bookmark Movie">
+                {% if is_bookmarked %}
+                    <i class="bi bi-bookmark-check-fill"></i>
+                {% else %}
+                    <i class="bi bi-bookmark-plus"></i>
+                {% endif %}
+            </button>
+
+        </form>
+
+    {% endif %}
+
+</div>
 
 <div class="movie-details">
 

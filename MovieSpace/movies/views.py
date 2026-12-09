@@ -5,7 +5,7 @@ from django.core.paginator import Paginator
 from django.db.models import Avg
 from django.contrib import messages
 from django.contrib.auth.decorators import user_passes_test
-
+from accounts.models import Bookmark
 
 def all_movies(request):
     movies = Movie.objects.annotate(
@@ -39,10 +39,17 @@ def all_movies(request):
         'age_ratings': Movie.AgeRatingChoices.choices
     })
 
-
 def movie_detail(request, movie_id):
     movie = get_object_or_404(Movie, id=movie_id)
     form = ReviewForm()
+
+    is_bookmarked = False
+
+    if request.user.is_authenticated:
+        is_bookmarked = Bookmark.objects.filter(
+            user=request.user,
+            movie=movie
+        ).exists()
 
     if request.method == 'POST':
 
@@ -67,9 +74,9 @@ def movie_detail(request, movie_id):
         'form': form,
         'reviews': movie.reviews.order_by('-created_at'),
         'images': MovieImage.objects.filter(movie=movie),
-        'average_rating': average_rating
+        'average_rating': average_rating,
+        'is_bookmarked': is_bookmarked
     })
-
 
 @user_passes_test(lambda user: user.is_superuser, login_url='accounts:signin')
 def add_movie(request):
