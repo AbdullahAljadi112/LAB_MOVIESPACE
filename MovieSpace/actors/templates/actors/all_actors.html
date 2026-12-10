@@ -6,7 +6,7 @@
 
 <h1>All Actors</h1>
 
-{% if user.is_superuser %}
+{% if perms.actors.add_actor %}
     <a href="{% url 'actors:add_actor' %}">Add Actor</a>
 {% endif %}
 

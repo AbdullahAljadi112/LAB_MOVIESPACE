@@ -3,7 +3,8 @@ from .models import Actor
 from .forms import ActorForm
 from django.core.paginator import Paginator
 from django.contrib import messages
-from django.contrib.auth.decorators import user_passes_test
+from django.contrib.auth.decorators import permission_required
+
 
 def all_actors(request):
     actors = Actor.objects.all().order_by('id')
@@ -30,7 +31,8 @@ def actor_detail(request, actor_id):
         'actor': actor
     })
 
-@user_passes_test(lambda user: user.is_superuser, login_url='accounts:signin')
+
+@permission_required('actors.add_actor', raise_exception=True)
 def add_actor(request):
     form = ActorForm()
 
@@ -46,7 +48,8 @@ def add_actor(request):
         'form': form
     })
 
-@user_passes_test(lambda user: user.is_superuser, login_url='accounts:signin')
+
+@permission_required('actors.change_actor', raise_exception=True)
 def edit_actor(request, actor_id):
     actor = get_object_or_404(Actor, id=actor_id)
     form = ActorForm(instance=actor)
@@ -64,7 +67,8 @@ def edit_actor(request, actor_id):
         'actor': actor
     })
 
-@user_passes_test(lambda user: user.is_superuser, login_url='accounts:signin')
+
+@permission_required('actors.delete_actor', raise_exception=True)
 def delete_actor(request, actor_id):
     actor = get_object_or_404(Actor, id=actor_id)
 

@@ -58,13 +58,17 @@
 
         <p>{{ movie.description }}</p>
 
-        {% if user.is_superuser %}
-            <div class="movie-actions">
-                <a href="{% url 'movies:edit_movie' movie.id %}">Edit Movie</a>
-                <a href="{% url 'movies:delete_movie' movie.id %}">Delete Movie</a>
-            </div>
-        {% endif %}
+        <div class="movie-actions">
 
+            {% if perms.movies.change_movie %}
+                <a href="{% url 'movies:edit_movie' movie.id %}">Edit Movie</a>
+            {% endif %}
+
+            {% if perms.movies.delete_movie %}
+                <a href="{% url 'movies:delete_movie' movie.id %}">Delete Movie</a>
+            {% endif %}
+
+        </div>
     </div>
 
 </div>
@@ -155,6 +159,13 @@
         </p>
 
         <p>{{ review.text }}</p>
+        {% if perms.movies.delete_review %}
+            <form method="POST" action="{% url 'movies:delete_review' review.id %}">
+                {% csrf_token %}
+                <button type="submit">Delete Review</button>
+   
+            </form>
+        {% endif %}
 
     </div>
 

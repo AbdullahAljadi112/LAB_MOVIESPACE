@@ -1,10 +1,11 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from .models import Movie, MovieImage
+from .models import Movie, MovieImage, Review
 from .forms import MovieForm, ReviewForm, MovieImageForm
 from django.core.paginator import Paginator
 from django.db.models import Avg
 from django.contrib import messages
-from django.contrib.auth.decorators import user_passes_test
+from django.contrib.auth.decorators import permission_required
+from django.core.exceptions import PermissionDenied
 from accounts.models import Bookmark
 
 def all_movies(request):
@@ -78,7 +79,7 @@ def movie_detail(request, movie_id):
         'is_bookmarked': is_bookmarked
     })
 
-@user_passes_test(lambda user: user.is_superuser, login_url='accounts:signin')
+@permission_required('movies.add_movie', raise_exception=True)
 def add_movie(request):
     form = MovieForm()
 
@@ -96,7 +97,7 @@ def add_movie(request):
     })
 
 
-@user_passes_test(lambda user: user.is_superuser, login_url='accounts:signin')
+@permission_required('movies.change_movie', raise_exception=True)
 def edit_movie(request, movie_id):
     movie = get_object_or_404(Movie, id=movie_id)
     form = MovieForm(instance=movie)
@@ -113,6 +114,10 @@ def edit_movie(request, movie_id):
                 return redirect('movies:movie_detail', movie_id=movie.id)
 
         elif 'add_image' in request.POST:
+
+            if not request.user.has_perm('movies.add_movieimage'):
+                raise PermissionDenied
+
             image_form = MovieImageForm(request.POST, request.FILES)
 
             if image_form.is_valid():
@@ -130,8 +135,7 @@ def edit_movie(request, movie_id):
         'title': 'Edit Movie'
     })
 
-
-@user_passes_test(lambda user: user.is_superuser, login_url='accounts:signin')
+@permission_required('movies.delete_movie', raise_exception=True)
 def delete_movie(request, movie_id):
     movie = get_object_or_404(Movie, id=movie_id)
 
@@ -145,7 +149,7 @@ def delete_movie(request, movie_id):
     })
 
 
-@user_passes_test(lambda user: user.is_superuser, login_url='accounts:signin')
+@permission_required('movies.delete_movieimage', raise_exception=True)
 def delete_movie_image(request, movie_id, image_id):
     image = get_object_or_404(
         MovieImage, id=image_id, movie_id=movie_id
@@ -156,3 +160,13 @@ def delete_movie_image(request, movie_id, image_id):
         messages.success(request, 'Image deleted successfully!')
 
     return redirect('movies:edit_movie', movie_id=movie_id)
+@permission_required('movies.delete_review', raise_exception=True)
+def delete_review(request, review_id):
+    review = get_object_or_404(Review, id=review_id)
+    movie_id = review.movie.id
+
+    if request.method == 'POST':
+        review.delete()
+        messages.success(request, 'Review deleted successfully!')
+
+    return redirect('movies:movie_detail', movie_id=movie_id)
